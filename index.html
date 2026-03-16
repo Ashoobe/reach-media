@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ActiveNet API Explorer Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>ActiveNet API Explorer Dashboard</h1>
+      <p class="subtle">Use documented endpoints only. Requests may be logged by provider.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Connection</h2>
+      <div class="grid two">
+        <label>
+          Base URL
+          <input id="baseUrl" type="text" placeholder="https://api.amp.active.com/anet-systemapi-sec/obparks/api/v1" />
+        </label>
+        <label>
+          HTTP Method
+          <select id="httpMethod">
+            <option>GET</option>
+            <option>POST</option>
+            <option>PUT</option>
+            <option>PATCH</option>
+            <option>DELETE</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid two">
+        <label>
+          API Key (not saved)
+          <input id="apiKey" type="password" placeholder="Paste API key" autocomplete="off" />
+        </label>
+        <label>
+          Secret Code (not saved)
+          <input id="secretCode" type="password" placeholder="Paste secret code" autocomplete="off" />
+        </label>
+      </div>
+      <div class="grid two">
+        <label>
+          API Key Header
+          <input id="apiKeyHeader" type="text" value="x-api-key" />
+        </label>
+        <label>
+          Secret Header
+          <input id="secretHeader" type="text" value="x-api-secret" />
+        </label>
+      </div>
+      <label>
+        <input id="useSignature" type="checkbox" checked />
+        Use ActiveNet signature auth (api_key + sig query params)
+      </label>
+      <div class="grid two">
+        <label>
+          <input id="useProxy" type="checkbox" checked />
+          Use local proxy (recommended to avoid browser CORS)
+        </label>
+        <label>
+          Proxy URL
+          <input id="proxyUrl" type="text" value="http://127.0.0.1:8787/proxy" />
+        </label>
+      </div>
+      <small class="subtle">Credentials stay in this browser session only.</small>
+    </section>
+
+    <section class="panel">
+      <h2>Endpoint Explorer</h2>
+      <div class="grid three">
+        <label>
+          Category
+          <select id="categorySelect"></select>
+        </label>
+        <label>
+          API
+          <select id="endpointSelect"></select>
+        </label>
+        <label>
+          Page size (optional)
+          <input id="limit" type="number" min="1" max="200" placeholder="Leave blank unless supported" />
+        </label>
+      </div>
+      <label>
+        Endpoint Path (editable)
+        <input id="endpointPath" type="text" placeholder="/organization" />
+      </label>
+      <label>
+        Query Params (JSON)
+        <textarea id="queryJson" rows="4" placeholder='{}'></textarea>
+      </label>
+      <label>
+        Body (JSON for POST/PUT/PATCH)
+        <textarea id="bodyJson" rows="6" placeholder='{"example":"value"}'></textarea>
+      </label>
+      <div class="actions">
+        <button id="sendBtn">Send Request</button>
+        <button id="copyCurlBtn" class="secondary">Copy cURL</button>
+        <a href="https://help.aw.active.com/ActiveNet/standard/en_US/Api_list.htm" target="_blank" rel="noreferrer noopener">Open System API list</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Result</h2>
+      <div class="grid two">
+        <div>
+          <strong>Status:</strong> <span id="statusText">Idle</span>
+        </div>
+        <div>
+          <strong>Request URL:</strong> <span id="requestUrl">-</span>
+        </div>
+      </div>
+      <pre id="responseBox">No request sent yet.</pre>
+    </section>
+
+    <section class="panel">
+      <h2>Available API Categories</h2>
+      <ul id="categoryList"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
